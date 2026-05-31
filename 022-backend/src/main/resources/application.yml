@@ -1,0 +1,65 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: study-room-system
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/study_room?characterEncoding=UTF-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:sql/init.sql
+      encoding: UTF-8
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# MyBatis Plus配置
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+      id-type: auto
+    banner: false
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.xiaou.studyroom.entity
+
+# JWT配置
+jwt:
+  secret: studyRoomJwtSecretKey2024!@#$%^&*()
+  expiration: 86400000  # 24小时
+
+# 二维码配置
+qrcode:
+  width: 200
+  height: 200
+
+logging:
+  level:
+    com.xiaou.studyroom: debug
+    org.springframework.web: debug
+
+# AI配置（阿里云通义千问）
+ai:
+  api-key: sk-41caa5e316344af69fbe773cc9a4818d
+  base-url: https://dashscope.aliyuncs.com/api/v1
+  model: qwen-max
+  timeout: 30000
